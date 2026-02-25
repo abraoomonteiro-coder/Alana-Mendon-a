@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Alana ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  color: white;
+  overflow: hidden;
+  background: linear-gradient(45deg, #ff4d6d, #ff66b2, #4da6ff);
+  background-size: 300% 300%;
+  animation: gradient 8s ease infinite;
+}
+
+@keyframes gradient {
+  0% {background-position: 0% 50%;}
+  50% {background-position: 100% 50%;}
+  100% {background-position: 0% 50%;}
+}
+
+.hidden {
+  display: none;
+}
+
+.container {
+  position: relative;
+  top: 10%;
+  padding: 20px;
+}
+
+img {
+  width: 250px;
+  border-radius: 20px;
+  margin-top: 20px;
+  box-shadow: 0 0 20px rgba(0,0,0,0.5);
+}
+
+#contador {
+  font-size: 1.3em;
+  margin-top: 20px;
+  font-weight: bold;
+}
+
+/* Tela senha */
+#login {
+  position: absolute;
+  top: 40%;
+  width: 100%;
+}
+
+input {
+  padding: 10px;
+  border-radius: 10px;
+  border: none;
+  text-align: center;
+}
+
+button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 10px;
+  margin-top: 10px;
+  cursor: pointer;
+}
+
+/* Corações */
+.heart {
+  position: fixed;
+  top: -10px;
+  font-size: 20px;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Tela de senha -->
+<div id="login">
+  <h2>Digite nossa senha 💕</h2>
+  <input type="password" id="senha" placeholder="Digite aqui">
+  <br>
+  <button onclick="verificarSenha()">Entrar</button>
+</div>
+
+<!-- Conteúdo -->
+<div id="conteudo" class="hidden">
+  <div class="container">
+    <h1>Alana Mendonça ❤️</h1>
+
+    <img src="foto.jpg" alt="Nossa Foto">
+
+    <p>
+      Meu amor,
+      <br><br>
+      Eu quero começar dizendo que sinto muito.
+      Às vezes eu ajo de forma ignorante, falo sem pensar
+      e acabo machucando quem eu mais amo.
+      <br><br>
+      Você não merece isso.
+      Você merece carinho, respeito e paciência.
+      <br><br>
+      Eu estou aprendendo, amadurecendo,
+      e quero ser alguém melhor por você e para você.
+      <br><br>
+      Obrigado por permanecer.
+      Eu te amo mais do que consigo explicar. ❤️
+    </p>
+
+    <div id="contador"></div>
+  </div>
+</div>
+
+<script>
+// ====== SENHA (MUDE AQUI) ======
+var senhaCorreta = "1234";
+
+function verificarSenha() {
+  var senhaDigitada = document.getElementById("senha").value;
+  if (senhaDigitada === senhaCorreta) {
+    document.getElementById("login").style.display = "none";
+    document.getElementById("conteudo").classList.remove("hidden");
+  } else {
+    alert("Senha incorreta 😢");
+  }
+}
+
+// ====== DATA INÍCIO NAMORO (MUDE AQUI) ======
+var dataInicio = new Date("2024-01-01 00:00:00").getTime();
+
+var contador = setInterval(function() {
+  var agora = new Date().getTime();
+  var diferenca = agora - dataInicio;
+
+  var dias = Math.floor(diferenca / (1000 * 60 * 60 * 24));
+  var horas = Math.floor((diferenca % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+  var minutos = Math.floor((diferenca % (1000 * 60 * 60)) / (1000 * 60));
+  var segundos = Math.floor((diferenca % (1000 * 60)) / 1000);
+
+  document.getElementById("contador").innerHTML =
+    "Estamos juntos há: <br>" +
+    dias + " dias " + horas + " horas " +
+    minutos + " minutos " + segundos + " segundos ❤️";
+}, 1000);
+
+// Criar corações
+function criarCoracao() {
+  var coracao = document.createElement("div");
+  coracao.classList.add("heart");
+  coracao.innerHTML = "❤️";
+  coracao.style.left = Math.random() * 100 + "vw";
+  coracao.style.animationDuration = (Math.random() * 3 + 2) + "s";
+  document.body.appendChild(coracao);
+
+  setTimeout(() => {
+    coracao.remove();
+  }, 5000);
+}
+
+setInterval(criarCoracao, 300);
+</script>
+
+</body>
+</html>
